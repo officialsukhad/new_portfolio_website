@@ -1,7 +1,14 @@
 import type { CSSProperties } from "react";
 import { Pumpkin } from "./Pumpkin";
 
-const STARS = Array.from({ length: 70 }, (_, i) => ({ x: (i * 97) % 100, y: (i * 53) % 62, s: 1 + (i % 3), d: ((i * 7) % 50) / 10 }));
+// 70 stars, painted as 6 layers of gradient dots (one layer per twinkle phase) instead of 70 separate animated elements.
+const PHASES = 6;
+const STAR_LAYERS = Array.from({ length: PHASES }, (_, p) =>
+  Array.from({ length: 70 }, (_, i) => ({ x: (i * 97) % 100, y: (i * 53) % 62, s: 1 + (i % 3), d: ((i * 7) % 50) / 10 }))
+    .filter((s) => Math.min(PHASES - 1, Math.floor((s.d / 5) * PHASES)) === p)
+    .map((s) => `radial-gradient(circle at ${s.x}% ${s.y}%, #fff ${Math.max(0, s.s / 2 - 0.4)}px, transparent ${s.s / 2 + 0.5}px)`)
+    .join(","),
+);
 const BATS = [
   { t: "9vh", d: "26s", w: "-4s", s: 46 }, { t: "22vh", d: "34s", w: "-19s", s: 34 },
   { t: "14vh", d: "41s", w: "-30s", s: 54 }, { t: "34vh", d: "30s", w: "-11s", s: 28 },
@@ -14,8 +21,8 @@ const stone = ([x, , w, h]: number[]) => `M${x} 220V${220 - h + w / 2}A${w / 2} 
 export function Sky() {
   return (
     <div className="sky" aria-hidden="true">
-      {STARS.map((s, i) => (
-        <i key={i} className="star" style={{ left: `${s.x}%`, top: `${s.y}%`, width: s.s, height: s.s, animationDelay: `${s.d}s` }} />
+      {STAR_LAYERS.map((bg, i) => (
+        <i key={i} className="stars" style={{ backgroundImage: bg, animationDelay: `${-(i * 4) / PHASES}s` }} />
       ))}
       <div className="moon" />
       <div className="fog f1" /><div className="fog f2" />

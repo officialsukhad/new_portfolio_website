@@ -1,4 +1,4 @@
-import { ArrowUpRight, BookOpen, Bell, Cpu, Download, FlaskConical, Flame, Ghost, GraduationCap, Globe, Mail, Network, Server } from "lucide-react";
+import { ArrowUpRight, BookOpen, Bell, Cpu, Download, FlaskConical, Flame, Ghost, Globe, Mail, Network, Server } from "lucide-react";
 import { learning, projects, site, skills } from "../lib/content";
 import { Blurb, Card, Points, Potion, Section, Stack } from "../components/ui";
 import { Pumpkin } from "../components/Pumpkin";
@@ -15,10 +15,10 @@ export default function Home() {
         <h1 className="title">{site.name}</h1>
         <p className="font-type text-[15px] tracking-wide text-green sm:text-base">{site.tagline}</p>
         <p className="mt-4 max-w-2xl text-xl leading-snug sm:text-[22px]">
-          B.Tech student in Bangalore, drawn to Linux, networking, and the infrastructure that keeps services alive after dark.
+          B.Tech student drawn to Linux, networking, and the infrastructure that keeps services alive after dark.
         </p>
         <p className="mt-4 font-type text-[13px] text-muted">
-          {site.location} · <a href={`mailto:${site.email}`} className="underline decoration-accent/50 hover:decoration-accent">{site.email}</a>
+          <a href={`mailto:${site.email}`} className="underline decoration-accent/50 hover:decoration-accent">{site.email}</a>
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3 sm:justify-start">
           <a className="pill" href="#projects">Open the grimoire</a>
@@ -28,7 +28,7 @@ export default function Home() {
 
       <Section title="Who lurks here" icon={<Ghost {...sec} />}>
         <div className="space-y-4 text-[19px] text-ink/90">
-          <p>I study at <strong className="text-accent">Dayananda Sagar College of Engineering</strong> in Bangalore. I learn by building: configuring servers, running my own infrastructure, and fixing whatever breaks along the way.</p>
+          <p>I’m a B.Tech student who learns by building: configuring servers, running my own infrastructure, and fixing whatever breaks along the way.</p>
           <p>I care more about how things work than about simply using them. I like Linux, self-hosted and open-source tools, and the path a request takes from the internet to a server.</p>
           <p className="text-ink/75">Right now I’m working through networking fundamentals, C++ and problem solving, and deeper Linux and DevOps practice.</p>
         </div>
@@ -65,12 +65,6 @@ export default function Home() {
         {learning.map((l) => (
           <Card key={l.title} title={l.title} tag="In the cauldron"><Blurb>{l.text}</Blurb></Card>
         ))}
-      </Section>
-
-      <Section title="The Academy" icon={<GraduationCap {...sec} />}>
-        <Card title="Dayananda Sagar College of Engineering" tag="Bangalore">
-          <Blurb>Bachelor of Technology, second year</Blurb>
-        </Card>
       </Section>
 
       <Section id="contact" title="Summon me" icon={<Bell {...sec} />}>

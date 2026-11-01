@@ -14,11 +14,19 @@ import { Spider } from "./Spider";
 export function Haunt() {
   const [open, setOpen] = useState(false);
   const [calm, setCalm] = useState(false);
+  const [doorGone, setDoorGone] = useState(false);
   const music = useSpooky();
   const flash = useRef<HTMLDivElement>(null);
 
   useEffect(() => void (document.documentElement.dataset.gate = open ? "open" : "closed"), [open]);
   useEffect(() => void (document.documentElement.dataset.mode = calm ? "calm" : "haunted"), [calm]);
+
+  // Once the door has faded out, remove it (and its animations) from the page entirely.
+  useEffect(() => {
+    if (!open) return;
+    const t = setTimeout(() => setDoorGone(true), 1300);
+    return () => clearTimeout(t);
+  }, [open]);
 
   // Lightning every so often, with thunder rolling in a moment later.
   const { thunder } = music;
@@ -40,11 +48,10 @@ export function Haunt() {
 
   return (
     <>
-      <Gate onEnter={enter} />
+      {!doorGone && <Gate onEnter={enter} />}
       <GhostCursor />
       <Spider />
       <div ref={flash} className="flash" aria-hidden="true" />
-      <div className="glow" aria-hidden="true" />
       <div className="vignette" aria-hidden="true" />
       <MusicBox {...music} />
       <button className="banish" onClick={() => setMode(!calm)}>

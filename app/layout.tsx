@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource/creepster";
-import "@fontsource/pirata-one";
-import "@fontsource/im-fell-english";
-import "@fontsource/im-fell-english/400-italic.css";
-import "@fontsource/special-elite";
+import "@fontsource/creepster/latin-400.css";
+import "@fontsource/pirata-one/latin-400.css";
+import "@fontsource/im-fell-english/latin-400.css";
+import "@fontsource/special-elite/latin-400.css";
 import "./globals.css";
 import { site } from "../lib/content";
 import { Haunt } from "../components/Haunt";
@@ -13,7 +12,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: site.title,
   description: site.description,
-  keywords: ["Sukhad Sahay", "Linux", "networking", "DevOps", "homelab", "Bangalore", "C++", "Next.js"],
+  keywords: ["Sukhad Sahay", "Linux", "networking", "DevOps", "homelab", "C++", "Next.js"],
   authors: [{ name: site.name, url: site.url }],
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
@@ -28,8 +27,8 @@ const jsonLd = {
   "@type": "Person",
   name: site.name,
   url: site.url,
-  homeLocation: { "@type": "Place", name: site.location },
-  alumniOf: { "@type": "CollegeOrUniversity", name: "Dayananda Sagar College of Engineering" },
+  sameAs: [site.github, site.linkedin],
+  email: site.email,
   knowsAbout: ["Linux", "Computer networking", "DevOps", "Server administration", "Backend development", "C++"],
 };
 

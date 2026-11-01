@@ -3,13 +3,11 @@ export const site = {
   url: "https://sukhad.online",
   title: "Sukhad Sahay · Infrastructure, Networking, Linux",
   description:
-    "Sukhad Sahay is a B.Tech student in Bangalore interested in Linux, networking, DevOps and backend development. Homelab, Minecraft network infrastructure and more.",
+    "Sukhad Sahay is a B.Tech student interested in Linux, networking, DevOps and backend development. Homelab, Minecraft network infrastructure and more.",
   tagline: "Building, breaking, and understanding systems.",
-  location: "Bangalore, India",
-  // TODO: replace the three placeholders below with your real details
-  email: "your-email@example.com",
-  github: "https://github.com/your-username",
-  linkedin: "https://www.linkedin.com/in/your-profile",
+  email: "me@sukhad.online",
+  github: "https://github.com/officialsukhad",
+  linkedin: "https://www.linkedin.com/in/sukhadsahay",
 };
 
 export type Project = { icon: "server" | "network" | "globe" | "cpu" | "download"; title: string; tag: string; blurb: string; points?: string[]; stack: string };
@@ -45,7 +43,7 @@ export const projects: Project[] = [
     icon: "globe",
     title: "PointBlank club website",
     tag: "Web development",
-    blurb: "Worked on my college club’s website, including a CRUD interface for managing event information.",
+    blurb: "Worked on the PointBlank club website, including a CRUD interface for managing event information.",
     stack: "Next.js · React · JavaScript",
   },
   {
