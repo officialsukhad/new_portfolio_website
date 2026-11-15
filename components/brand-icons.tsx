@@ -4,7 +4,10 @@
  */
 import type { SVGProps } from 'react';
 
-type BrandIconProps = SVGProps<SVGSVGElement>;
+type BrandIconProps = SVGProps<SVGSVGElement> & {
+  /** Mirrors the icon sizing API used by Lucide. */
+  size?: number | string;
+};
 
 export function Github({ size = 18, ...props }: BrandIconProps) {
   return (
