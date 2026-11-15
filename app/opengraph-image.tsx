@@ -1,19 +1,21 @@
-import { ImageResponse } from "next/og";
-import { site } from "../lib/content";
+import { ImageResponse } from 'next/og';
 
-export const alt = site.title;
 export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+export const contentType = 'image/png';
 
-export default function Image() {
+export default function OpenGraphImage() {
   return new ImageResponse(
-    (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: 80, color: "#f1e6cf", background: "radial-gradient(circle at 82% 22%, #ffb347 0%, #ff7a18 9%, #3a1458 30%, #08040f 62%)" }}>
-        <div style={{ fontSize: 110, fontFamily: "serif", color: "#ff9a2e", letterSpacing: -2 }}>{site.name}</div>
-        <div style={{ fontSize: 38, marginTop: 18, color: "#8dff3a" }}>{site.tagline}</div>
-        <div style={{ fontSize: 28, marginTop: 34, opacity: 0.7 }}>Linux · Networking · Infrastructure · After dark</div>
+    <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: 72, background: '#080d19', color: '#eef4ff', fontFamily: 'sans-serif', backgroundImage: 'radial-gradient(circle at 84% 22%, #193b65 0%, transparent 50%)' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 16, fontSize: 29, letterSpacing: '-1px' }}>
+        <div style={{ border: '2px solid #67d9ff', color: '#67d9ff', padding: '12px 17px', borderRadius: 12, fontWeight: 800, fontFamily: 'monospace' }}>&gt;_</div>
+        SUKHAD SAHAY
       </div>
-    ),
-    size,
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
+        <div style={{ fontSize: 95, fontWeight: 750, lineHeight: 0.96, letterSpacing: '-6px' }}>Building things<br />that <span style={{ color: '#67d9ff' }}>work.</span></div>
+        <div style={{ fontSize: 27, color: '#a5b8d6' }}>Full-stack development · Automation · Infrastructure</div>
+      </div>
+      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 20, color: '#a5b8d6' }}><span>SELECTED WORK & EXPERTISE</span><span>WWW.SUKHAD.ONLINE ↗</span></div>
+    </div>,
+    size
   );
 }
