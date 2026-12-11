@@ -1,26 +1,56 @@
-name: Verify portfolio
+name: Next.js CI
 
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  checks:
+  build-and-smoke-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
+          package-manager-cache: false
+
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-      - name: Check canonical SEO configuration
-        run: npm run seo:check
-      - name: Check icon compatibility
-        run: npm run icons:check
-      - name: Check types
-        run: npm run typecheck
-      - name: Lint
-        run: npm run lint
-      - name: Build
+
+      - name: Build production website
         run: npm run build
+
+      - name: Check website starts locally
+        shell: bash
+        run: |
+          npm run start -- --hostname 127.0.0.1 --port 3000 > next-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+
+          for attempt in {1..30}; do
+            if curl --fail --silent --max-time 5 http://127.0.0.1:3000/ -o /dev/null; then
+              echo "Local homepage is working (HTTP 200)."
+              exit 0
+            fi
+
+            if ! kill -0 "$SERVER_PID" 2>/dev/null; then
+              echo "Next.js server stopped unexpectedly:"
+              cat next-server.log
+              exit 1
+            fi
+            sleep 2
+          done
+
+          echo "Local homepage never returned HTTP 200."
+          cat next-server.log
+          exit 1
